@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Profile Card Generator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .form-box, .preview-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      width: 320px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #256628;
+    }
+
+    
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 10px auto;
+      border: 2px solid #ccc;
+    }
+
+    
+    h2 {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .profiles-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .profile-card {
+      width: 220px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .profile-card img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Student Profile Card Generator</h1>
+
+  <div class="container">
+
+   
+    <div class="form-box">
+      <input type="text" id="name" placeholder="Name">
+      <input type="text" id="dept" placeholder="Department">
+      <input type="text" id="year" placeholder="Year">
+      <input type="text" id="skills" placeholder="Skills (comma separated)">
+      <input type="text" id="photo" placeholder="Profile Photo URL">
+
+      <button onclick="generateProfile()">Create Profile</button>
+    </div>
+
+    
+    <div class="preview-box">
+      <h3 style="text-align:center;">Profile Preview</h3>
+
+      <img id="previewImg" class="profile-pic"
+           src="https://via.placeholder.com/150">
+
+      <p id="pName"></p>
+      <p id="pDept"></p>
+      <p id="pYear"></p>
+      <p id="pSkills"></p>
+    </div>
+
+  </div>
+
+ 
+  <h2>Created Profiles</h2>
+
+  <div id="profilesContainer" class="profiles-container"></div>
+
+  <script>
+    function generateProfile() {
+      const name = document.getElementById("name").value;
+      const dept = document.getElementById("dept").value;
+      const year = document.getElementById("year").value;
+      const skills = document.getElementById("skills").value;
+      const photo =
+        document.getElementById("photo").value ||
+        "https://via.placeholder.com/150";
+
+      
+      document.getElementById("previewImg").src = photo;
+      document.getElementById("pName").innerText = "Name: " + name;
+      document.getElementById("pDept").innerText = "Dept: " + dept;
+      document.getElementById("pYear").innerText = "Year: " + year;
+      document.getElementById("pSkills").innerText = "Skills: " + skills;
+
+      
+      const card = document.createElement("div");
+      card.className = "profile-card";
+
+      card.innerHTML = `
+        <img src="${photo}">
+        <h4>${name}</h4>
+        <p>${dept}</p>
+        <p>Year: ${year}</p>
+        <p><b>Skills:</b> ${skills}</p>
+      `;
+
+      document.getElementById("profilesContainer").appendChild(card);
+
+      
+      document.getElementById("name").value = "";
+      document.getElementById("dept").value = "";
+      document.getElementById("year").value = "";
+      document.getElementById("skills").value = "";
+      document.getElementById("photo").value = "";
+    }
+  </script>
+
+</body>
+</html> 
